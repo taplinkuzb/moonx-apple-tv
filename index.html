@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOONX TV</title>
+<style>
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:#050608;
+  color:white;
+  font-family:Arial, sans-serif;
+  overflow:hidden;
+}
+.wallpaper {
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.12),#050608 88%),
+    radial-gradient(ellipse at 70% 25%,#40536b 0%,transparent 35%),
+    linear-gradient(145deg,#111b2c,#070a11 65%);
+}
+.mountains {
+  position:absolute;
+  top:15%;
+  width:100%;
+  height:45%;
+  background:linear-gradient(145deg,transparent 48%,#344153 49%,#101722 70%,transparent 71%);
+  clip-path:polygon(0 70%,20% 30%,34% 65%,55% 8%,75% 65%,90% 25%,100% 65%,100% 100%,0 100%);
+  opacity:.8;
+}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:35px 6%;
+}
+.logo {
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:5px;
+}
+.status {color:#bbb;font-size:18px}
+main {padding:5px 6%}
+h1 {
+  font-size:48px;
+  margin:25px 0 8px;
+  letter-spacing:-1px;
+}
+.subtitle {color:#aaa;font-size:19px}
+h2 {
+  font-size:23px;
+  margin-top:55px;
+}
+.apps {
+  display:flex;
+  gap:22px;
+  margin-top:25px;
+}
+.app {
+  width:165px;
+  height:115px;
+  border:2px solid #333;
+  border-radius:22px;
+  background:linear-gradient(145deg,#252a35,#090b10);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:8px;
+  transition:.2s;
+  cursor:pointer;
+  outline:none;
+}
+.app .symbol {font-size:37px;font-weight:bold}
+.app span:last-child {font-size:14px;color:#ddd}
+.app:focus {
+  transform:scale(1.12);
+  border:3px solid white;
+  box-shadow:0 0 25px #ffffff55;
+}
+.youtube .symbol {color:#ff3333}
+.netflix .symbol {color:#e50914}
+.telegram .symbol {color:#32a9e9}
+.store .symbol {color:#8db9ff}
+.bottom {
+  display:flex;
+  gap:22px;
+  margin-top:35px;
+}
+.tile {
+  flex:1;
+  height:145px;
+  border-radius:18px;
+  display:flex;
+  align-items:end;
+  padding:20px;
+  font-size:19px;
+  font-weight:bold;
+  background:linear-gradient(140deg,#31475d,#10151f);
+}
+.tile:nth-child(2) {
+  background:linear-gradient(140deg,#513e32,#111);
+}
+.tile:nth-child(3) {
+  background:linear-gradient(140deg,#263b55,#080c15);
+}
+footer {
+  position:fixed;
+  bottom:25px;
+  left:6%;
+  color:#777;
+  font-size:14px;
+}
+</style>
+</head>
+<body>
+<div class="wallpaper">
+  <div class="mountains"></div>
+</div>
+
+<header>
+  <div class="logo">MOONX</div>
+  <div class="status">
+    <span id="clock">18:45</span> &nbsp; ◉ &nbsp; Wi-Fi
+  </div>
+</header>
+
+<main>
+  <h1>Добро пожаловать</h1>
+  <div class="subtitle">Ваш мир развлечений начинается здесь.</div>
+
+  <h2>Приложения</h2>
+  <div class="apps">
+    <a class="app youtube" href="https://www.youtube.com/tv">
+      <span class="symbol">▶</span>
+      <span>YouTube</span>
+    </a>
+    <a class="app netflix" href="https://www.netflix.com">
+      <span class="symbol">N</span>
+      <span>Netflix</span>
+    </a>
+    <a class="app telegram" href="https://web.telegram.org">
+      <span class="symbol">➤</span>
+      <span>Telegram</span>
+    </a>
+    <a class="app store" href="https://play.google.com/store">
+      <span class="symbol">▶</span>
+      <span>Google Play</span>
+    </a>
+  </div>
+
+  <h2>Вдохновение</h2>
+  <div class="bottom">
+    <div class="tile">Кино и сериалы</div>
+    <div class="tile">Путешествия</div>
+    <div class="tile">Мир технологий</div>
+  </div>
+</main>
+
+<footer>MOONX TV · Premium Experience</footer>
+
+<script>
+function updateClock() {
+  document.getElementById("clock").textContent =
+    new Date().toLocaleTimeString("ru-RU", {
+      hour:"2-digit", minute:"2-digit"
+    });
+}
+updateClock();
+setInterval(updateClock,1000);
+
+document.querySelectorAll(".app").forEach(app => {
+  app.addEventListener("keydown", e => {
+    if(e.key === "Enter") app.click();
+  });
+});
+</script>
+</body>
+</html>
